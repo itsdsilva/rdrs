@@ -1,0 +1,19 @@
+watch:
+  folders:
+    - ./data/sandbox
+thresholds:
+  files_per_minute: 20
+  renames: 10
+  extension_changes: 5
+  entropy_high: 7.5
+weights:
+  rapid_encryption: 40
+  mass_rename: 30
+  high_entropy: 25
+  cpu_spike: 15
+  unknown_program: 10
+window_seconds: 60
+simulation_mode: true
+terminate_process: false
+database: ./data/rdrs.db
+quarantine: ./data/quarantine

@@ -1,0 +1,8 @@
+.venv/
+data/*.db
+logs/
+__pycache__/
+*.pyc
+data/sandbox/
+data/quarantine/
+.pytest_cache/
