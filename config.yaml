@@ -1,11 +1,16 @@
 watch:
   folders:
-    - ./data/sandbox
+  - ./data/sandbox
+  recursive: true
+  exclude_patterns:
+  - '*.tmp'
+  - '*.crdownload'
 thresholds:
-  files_per_minute: 20
-  renames: 10
-  extension_changes: 5
-  entropy_high: 7.5
+  files_per_minute: 25
+  renames: 12
+  extension_changes: 6
+  entropy_high: 7.6
+  cpu_spike_percent: 70.0
 weights:
   rapid_encryption: 40
   mass_rename: 30
@@ -17,3 +22,28 @@ simulation_mode: true
 terminate_process: false
 database: ./data/rdrs.db
 quarantine: ./data/quarantine
+reports_dir: ./reports
+suspicious_extensions:
+- .locked
+- .crypto
+- .crypted
+- .enc
+- .wnry
+- .ransom
+- .encrypted
+- .dark
+- .payme
+trusted_processes:
+- explorer.exe
+- svchost.exe
+- python.exe
+- code.exe
+- cmd.exe
+- powershell.exe
+- System
+- Registry
+logging:
+  directory: ./logs
+  rotation: 10 MB
+  retention: 7 days
+  level: INFO

@@ -1,0 +1,86 @@
+2026-11-27 19:41:22.271 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 50.0. Fired Rules: high_entropy, cpu_spike, unknown_program
+2026-11-27 19:41:39.142 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:41:43.215 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:41:46.052 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:41:46.096 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:41:46.154 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:41:46.204 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:41:46.239 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:41:49.299 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:41:52.431 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:41:55.511 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:41:58.378 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:43:47.944 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:43:50.185 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:43:50.308 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:43:50.552 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:43:50.948 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:43:51.115 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:43:51.150 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:43:51.300 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:43:51.332 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:43:51.378 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:43:51.428 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:08.398 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:08.443 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:08.472 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:08.511 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:08.705 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:08.749 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:08.774 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:08.812 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:08.832 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:08.879 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:08.905 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:50.860 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:51.064 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:51.338 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:51.508 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:51.808 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:51.977 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:52.196 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:52.374 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:52.655 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:53.573 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:44:53.715 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:45:34.071 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:45:34.265 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:45:34.315 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:45:34.365 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:45:34.532 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:45:34.594 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:45:34.631 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:45:34.687 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:45:34.717 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:45:34.775 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:45:34.803 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:46:07.989 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:08.084 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:08.165 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:08.254 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:08.795 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:08.910 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:08.947 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:09.047 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:09.082 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:09.179 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:09.219 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:09.974 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:10.138 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:10.195 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:10.232 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:10.282 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:10.327 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 40.0. Fired Rules: mass_rename, unknown_program
+2026-11-27 19:46:10.374 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 80.0. Fired Rules: rapid_encryption, mass_rename, unknown_program
+2026-11-27 19:46:10.578 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 80.0. Fired Rules: rapid_encryption, mass_rename, unknown_program
+2026-11-27 19:47:43.227 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:47:43.272 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:47:43.305 | WARNING  | Threat Alert: Level [WARNING] with Threat Score 65.0. Fired Rules: mass_rename, high_entropy, unknown_program
+2026-11-27 19:47:43.353 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:47:43.454 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:47:43.497 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:47:43.529 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:47:43.565 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:47:43.593 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:47:43.668 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program
+2026-11-27 19:47:43.764 | WARNING  | Threat Alert: Level [CRITICAL] with Threat Score 100.0. Fired Rules: rapid_encryption, mass_rename, high_entropy, unknown_program

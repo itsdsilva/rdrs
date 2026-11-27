@@ -1,7 +1,19 @@
 version: "3.8"
+
 services:
   rdrs:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rdrs_detector
+    restart: unless-stopped
     ports:
       - "8000:8000"
-    command: uvicorn app.api.main:app --host 0.0.0.0 --port 8000
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+      - ./config.yaml:/app/config.yaml
+    environment:
+      - PYTHONUNBUFFERED=1
+      - RDRS_CONFIG=/app/config.yaml

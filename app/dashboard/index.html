@@ -1,5 +1,669 @@
-<!DOCTYPE html><html><head><title>RDRS Dashboard</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"></head>
-<body class="bg-dark text-light"><div class="container py-4"><h1>RDRS Dashboard</h1>
-<div id="status">Loading...</div></div>
-<script>async function refresh(){const r=await fetch('/status');document.getElementById('status').innerText=JSON.stringify(await r.json());}setInterval(refresh,3000);refresh();</script></body></html>
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDRS &bull; Security Operations Center Dashboard</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-card: #131a2a;
+            --border-card: #222f47;
+            --accent-blue: #0284c7;
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: #e2e8f0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            min-height: 100vh;
+        }
+        .navbar-rdrs {
+            background-color: rgba(19, 26, 42, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-card);
+        }
+        .card-soc {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-soc:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+        }
+        .metric-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .metric-value {
+            font-size: 1.85rem;
+            font-weight: 800;
+            margin-top: 0.2rem;
+            line-height: 1.1;
+        }
+        .badge-threat-Normal {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid #10b981;
+        }
+        .badge-threat-Warning {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid #f59e0b;
+        }
+        .badge-threat-Critical {
+            background-color: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid #ef4444;
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); }
+            50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        }
+        .table-custom {
+            --bs-table-bg: transparent;
+            --bs-table-color: #cbd5e1;
+            --bs-table-border-color: #1e293b;
+            font-size: 0.85rem;
+        }
+        .table-custom th {
+            color: #94a3b8;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+        .log-stream {
+            max-height: 380px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #334155 transparent;
+        }
+        .log-item {
+            padding: 8px 12px;
+            border-bottom: 1px solid #1e293b;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.78rem;
+        }
+        .log-item:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        .btn-action {
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-rdrs py-2 px-3 sticky-top">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <i class="fa-solid fa-shield-halved text-primary fs-3 me-2"></i>
+                <div>
+                    <span class="fs-5 fw-bold text-light">RDRS</span>
+                    <span class="badge bg-secondary ms-2" style="font-size: 0.65rem;">v1.0 DEFENSIVE SOC</span>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-2">
+                <span id="simulation-badge" class="badge bg-success-subtle text-success border border-success">
+                    <i class="fa-solid fa-shield-cat me-1"></i> SIMULATION MODE: ON
+                </span>
+                <span id="watcher-badge" class="badge bg-info-subtle text-info border border-info">
+                    <i class="fa-solid fa-eye me-1"></i> MONITOR ACTIVE
+                </span>
+                <button class="btn btn-sm btn-outline-light btn-action ms-2" onclick="triggerScan()">
+                    <i class="fa-solid fa-magnifying-glass me-1"></i> Scan Now
+                </button>
+                <button class="btn btn-sm btn-outline-secondary btn-action" data-bs-toggle="modal" data-bs-target="#settingsModal">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid py-4 px-4">
+        
+        <!-- Top Metrics Cards -->
+        <div class="row g-3 mb-4">
+            <!-- Threat Level Card -->
+            <div class="col-xl-3 col-md-6">
+                <div class="card card-soc p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="metric-title">Threat Level</span>
+                        <span id="threat-level-badge" class="badge px-3 py-1 fs-6 badge-threat-Normal">NORMAL</span>
+                    </div>
+                    <div class="d-flex align-items-baseline gap-2 mt-2">
+                        <span id="threat-score" class="metric-value text-light">0.0</span>
+                        <span class="text-secondary small fw-bold">/ 100</span>
+                    </div>
+                    <div class="mt-2 text-secondary small" id="fired-rules-container">
+                        No anomalous rules triggered.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monitored Events Count -->
+            <div class="col-xl-3 col-md-6">
+                <div class="card card-soc p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="metric-title">Observed File Events</span>
+                        <i class="fa-solid fa-file-waveform text-info fs-5"></i>
+                    </div>
+                    <div class="metric-value text-info" id="total-events-count">0</div>
+                    <div class="mt-2 text-secondary small">
+                        Window Activity: <span id="window-events-count" class="text-light fw-bold">0</span> events/min
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Alerts -->
+            <div class="col-xl-3 col-md-6">
+                <div class="card card-soc p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="metric-title">Security Alerts</span>
+                        <i class="fa-solid fa-triangle-exclamation text-warning fs-5"></i>
+                    </div>
+                    <div class="metric-value text-warning" id="total-alerts-count">0</div>
+                    <div class="mt-2 text-secondary small">
+                        Critical: <span id="critical-alerts-count" class="text-danger fw-bold">0</span> &bull; 
+                        Warning: <span id="warning-alerts-count" class="text-warning fw-bold">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incidents & Evidence -->
+            <div class="col-xl-3 col-md-6">
+                <div class="card card-soc p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="metric-title">Incidents & Quarantines</span>
+                        <i class="fa-solid fa-box-archive text-danger fs-5"></i>
+                    </div>
+                    <div class="metric-value text-danger" id="total-incidents-count">0</div>
+                    <div class="mt-2 text-secondary small">
+                        Evidence Preserved in <code>./data/quarantine</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row g-3 mb-4">
+            <!-- Timeline Chart -->
+            <div class="col-lg-8">
+                <div class="card card-soc p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="metric-title"><i class="fa-solid fa-chart-line me-1 text-primary"></i> Real-Time Threat Score & Shannon Entropy Trend</span>
+                        <span class="badge bg-secondary-subtle text-secondary" style="font-size: 0.7rem;">LIVE REFRESH 3s</span>
+                    </div>
+                    <div style="height: 250px;">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Distribution Chart -->
+            <div class="col-lg-4">
+                <div class="card card-soc p-3 h-100">
+                    <span class="metric-title mb-2"><i class="fa-solid fa-chart-pie me-1 text-info"></i> File Event Distribution</span>
+                    <div style="height: 250px;">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Operations Feeds Row -->
+        <div class="row g-3 mb-4">
+            <!-- Live File Events Feed -->
+            <div class="col-lg-6">
+                <div class="card card-soc p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="metric-title"><i class="fa-solid fa-stream me-1 text-info"></i> Real-Time File Event Stream</span>
+                        <span class="badge bg-dark border border-secondary" id="event-feed-badge">0 captured</span>
+                    </div>
+                    <div class="log-stream" id="event-stream-container">
+                        <div class="text-secondary p-3 text-center">Monitoring watched folder for file modifications...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts & Incidents Feed -->
+            <div class="col-lg-6">
+                <div class="card card-soc p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="metric-title"><i class="fa-solid fa-bell me-1 text-danger"></i> Recent Alerts & Forensic Reports</span>
+                        <a href="/reports" target="_blank" class="text-decoration-none small text-info">View All Reports &rarr;</a>
+                    </div>
+                    <div class="table-responsive log-stream">
+                        <table class="table table-custom align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Level</th>
+                                    <th>Score</th>
+                                    <th>Alert Details</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="alerts-table-body">
+                                <tr><td colspan="4" class="text-center text-secondary py-3">No active threat alerts recorded.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forensic Insights Row -->
+        <div class="row g-3">
+            <!-- Top Modified Files -->
+            <div class="col-lg-6">
+                <div class="card card-soc p-3">
+                    <span class="metric-title mb-2"><i class="fa-solid fa-fire text-warning me-1"></i> Top Modified Target Files</span>
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Path</th>
+                                    <th class="text-center">Modifications</th>
+                                    <th class="text-end">Max Entropy</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-files-body">
+                                <tr><td colspan="3" class="text-center text-secondary py-3">No file modifications recorded yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Processes -->
+            <div class="col-lg-6">
+                <div class="card card-soc p-3">
+                    <span class="metric-title mb-2"><i class="fa-solid fa-microchip text-primary me-1"></i> Active Process Inspector (psutil)</span>
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>PID</th>
+                                    <th>Name</th>
+                                    <th class="text-center">CPU %</th>
+                                    <th class="text-center">RAM %</th>
+                                    <th class="text-end">Disk Writes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="process-table-body">
+                                <tr><td colspan="5" class="text-center text-secondary py-3">Loading active process snapshots...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal fade" id="settingsModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content card-soc">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title"><i class="fa-solid fa-sliders me-2 text-primary"></i> RDRS Detection Settings</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="settingsForm">
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary">Rapid Encryption Threshold (Files / Minute)</label>
+                            <input type="number" class="form-control bg-dark border-secondary text-light" id="input-fpm" value="20">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary">Mass Rename Threshold</label>
+                            <input type="number" class="form-control bg-dark border-secondary text-light" id="input-renames" value="10">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-secondary">High Shannon Entropy Threshold (0.0 - 8.0)</label>
+                            <input type="number" step="0.1" class="form-control bg-dark border-secondary text-light" id="input-entropy" value="7.5">
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="switch-simulation" checked>
+                            <label class="form-check-label text-light">Simulation Mode (Harmless Defensive Logging)</label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="saveSettings()">Save Configuration</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Chart.js instances
+        let timelineChart = null;
+        let distChart = null;
+
+        const timeLabels = [];
+        const scoreHistory = [];
+        const entropyHistory = [];
+
+        function initCharts() {
+            // 1. Timeline Chart
+            const ctxTimeline = document.getElementById('timelineChart').getContext('2d');
+            timelineChart = new Chart(ctxTimeline, {
+                type: 'line',
+                data: {
+                    labels: timeLabels,
+                    datasets: [
+                        {
+                            label: 'Threat Score (0-100)',
+                            data: scoreHistory,
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.3,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Average Entropy (0-8)',
+                            data: entropyHistory,
+                            borderColor: '#38bdf8',
+                            backgroundColor: 'transparent',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            tension: 0.3,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { grid: { color: '#1e293b' }, ticks: { color: '#64748b' } },
+                        y: { min: 0, max: 100, grid: { color: '#1e293b' }, ticks: { color: '#ef4444' } },
+                        y1: { min: 0, max: 8, position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#38bdf8' } }
+                    },
+                    plugins: { legend: { labels: { color: '#cbd5e1' } } }
+                }
+            });
+
+            // 2. Distribution Chart
+            const ctxDist = document.getElementById('distributionChart').getContext('2d');
+            distChart = new Chart(ctxDist, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Created', 'Modified', 'Moved / Renamed', 'Deleted'],
+                    datasets: [{
+                        data: [0, 0, 0, 0],
+                        backgroundColor: ['#10b981', '#0284c7', '#f59e0b', '#ef4444'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1' } } }
+                }
+            });
+        }
+
+        async function fetchDashboardData() {
+            try {
+                // Fetch status
+                const resStatus = await fetch('/status');
+                const status = await resStatus.json();
+
+                // Fetch stats
+                const resStats = await fetch('/stats');
+                const stats = await resStats.json();
+
+                // Fetch alerts
+                const resAlerts = await fetch('/alerts?limit=10');
+                const alerts = await resAlerts.json();
+
+                // Fetch events
+                const resEvents = await fetch('/events?limit=25');
+                const events = await resEvents.json();
+
+                // Fetch processes
+                const resProc = await fetch('/processes?limit=8');
+                const processes = await resProc.json();
+
+                // Update UI Elements
+                updateStatusUI(status);
+                updateStatsUI(stats);
+                updateAlertsUI(alerts);
+                updateEventsUI(events);
+                updateProcessUI(processes);
+                updateCharts(status, stats);
+
+            } catch (err) {
+                console.error("Dashboard refresh error:", err);
+            }
+        }
+
+        function updateStatusUI(status) {
+            const level = status.threat_level || "Normal";
+            const score = status.threat_score || 0.0;
+
+            const badge = document.getElementById('threat-level-badge');
+            badge.innerText = level.toUpperCase();
+            badge.className = `badge px-3 py-1 fs-6 badge-threat-${level}`;
+
+            document.getElementById('threat-score').innerText = score.toFixed(1);
+            document.getElementById('window-events-count').innerText = status.events_in_window || 0;
+
+            const firedRules = status.fired_rules || [];
+            const container = document.getElementById('fired-rules-container');
+            if (firedRules.length > 0) {
+                container.innerHTML = firedRules.map(r => `<span class="badge bg-danger-subtle text-danger border border-danger me-1">${r}</span>`).join('');
+            } else {
+                container.innerText = "No anomalous rules triggered.";
+            }
+
+            // Simulation mode
+            const simBadge = document.getElementById('simulation-badge');
+            if (status.simulation_mode) {
+                simBadge.className = "badge bg-success-subtle text-success border border-success";
+                simBadge.innerHTML = '<i class="fa-solid fa-shield-cat me-1"></i> SIMULATION MODE: ON';
+            } else {
+                simBadge.className = "badge bg-danger-subtle text-danger border border-danger";
+                simBadge.innerHTML = '<i class="fa-solid fa-triangle-exclamation me-1"></i> LIVE REMEDIATION ACTIVE';
+            }
+        }
+
+        function updateStatsUI(stats) {
+            document.getElementById('total-events-count').innerText = stats.total_events || 0;
+            document.getElementById('total-alerts-count').innerText = stats.total_alerts || 0;
+            document.getElementById('critical-alerts-count').innerText = stats.critical_alerts || 0;
+            document.getElementById('warning-alerts-count').innerText = stats.warning_alerts || 0;
+            document.getElementById('total-incidents-count').innerText = stats.total_incidents || 0;
+
+            // Update top modified files
+            const topFiles = stats.top_modified_files || [];
+            const tbody = document.getElementById('top-files-body');
+            if (topFiles.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" class="text-center text-secondary py-3">No file modifications recorded yet.</td></tr>';
+            } else {
+                tbody.innerHTML = topFiles.map(f => `
+                    <tr>
+                        <td class="text-truncate" style="max-width: 250px;" title="${f.path}"><code>${f.path}</code></td>
+                        <td class="text-center"><span class="badge bg-secondary">${f.count}</span></td>
+                        <td class="text-end font-monospace text-info">${f.max_entropy}</td>
+                    </tr>
+                `).join('');
+            }
+
+            // Update distribution chart
+            if (stats.events_by_type && distChart) {
+                const b = stats.events_by_type;
+                distChart.data.datasets[0].data = [b.created || 0, b.modified || 0, b.moved || 0, b.deleted || 0];
+                distChart.update();
+            }
+        }
+
+        function updateAlertsUI(alerts) {
+            const tbody = document.getElementById('alerts-table-body');
+            if (!alerts || alerts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center text-secondary py-3">No active threat alerts recorded.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = alerts.map(a => {
+                const badgeClass = a.level === "Critical" ? "badge bg-danger" : (a.level === "Warning" ? "badge bg-warning text-dark" : "badge bg-success");
+                const timeStr = a.timestamp ? a.timestamp.split('T')[1].split('.')[0] : '';
+                return `
+                    <tr>
+                        <td><span class="${badgeClass}">${a.level}</span></td>
+                        <td class="fw-bold">${a.score.toFixed(1)}</td>
+                        <td class="small">${a.message}</td>
+                        <td class="text-secondary small font-monospace">${timeStr}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateEventsUI(events) {
+            const container = document.getElementById('event-stream-container');
+            document.getElementById('event-feed-badge').innerText = `${events.length} captured`;
+
+            if (!events || events.length === 0) {
+                container.innerHTML = '<div class="text-secondary p-3 text-center">Monitoring watched folder for file modifications...</div>';
+                return;
+            }
+
+            container.innerHTML = events.map(e => {
+                let badgeClass = "badge bg-secondary";
+                if (e.type === "created") badgeClass = "badge bg-success";
+                if (e.type === "modified") badgeClass = "badge bg-primary";
+                if (e.type === "moved") badgeClass = "badge bg-warning text-dark";
+                if (e.type === "deleted") badgeClass = "badge bg-danger";
+
+                const timeStr = e.timestamp ? e.timestamp.split('T')[1].split('.')[0] : '';
+                const entDisplay = e.entropy > 0 ? `<span class="badge bg-dark border border-info text-info ms-1">H=${e.entropy.toFixed(2)}</span>` : '';
+
+                return `
+                    <div class="log-item d-flex justify-content-between align-items-center">
+                        <div class="text-truncate" style="max-width: 75%;">
+                            <span class="${badgeClass} me-2">${e.type.toUpperCase()}</span>
+                            <span>${e.path}</span>
+                            ${entDisplay}
+                        </div>
+                        <span class="text-secondary">${timeStr}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateProcessUI(processes) {
+            const tbody = document.getElementById('process-table-body');
+            if (!processes || processes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center text-secondary py-3">No process data available.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = processes.map(p => `
+                <tr>
+                    <td><code>${p.pid}</code></td>
+                    <td class="fw-semibold text-truncate" style="max-width: 160px;">${p.name}</td>
+                    <td class="text-center">${p.cpu_percent}%</td>
+                    <td class="text-center">${p.memory_percent}%</td>
+                    <td class="text-end font-monospace text-secondary">${(p.disk_writes / 1024).toFixed(1)} KB</td>
+                </tr>
+            `).join('');
+        }
+
+        function updateCharts(status, stats) {
+            if (!timelineChart) return;
+
+            const now = new Date();
+            const timeStr = now.toTimeString().split(' ')[0];
+
+            if (timeLabels.length > 20) {
+                timeLabels.shift();
+                scoreHistory.shift();
+                entropyHistory.shift();
+            }
+
+            timeLabels.push(timeStr);
+            scoreHistory.push(status.threat_score || 0.0);
+
+            // Compute recent avg entropy from top files or 0
+            const topFiles = stats.top_modified_files || [];
+            const avgEnt = topFiles.length > 0 ? topFiles[0].max_entropy : 0.0;
+            entropyHistory.push(avgEnt);
+
+            timelineChart.update();
+        }
+
+        async function triggerScan() {
+            try {
+                const res = await fetch('/scan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
+                const data = await res.json();
+                alert(`Scan Complete!\nScanned: ${data.scanned_files} files\nSuspicious Findings: ${data.suspicious_count}`);
+                fetchDashboardData();
+            } catch (e) {
+                alert("Scan failed: " + e.message);
+            }
+        }
+
+        async function saveSettings() {
+            const fpm = document.getElementById('input-fpm').value;
+            const renames = document.getElementById('input-renames').value;
+            const entropy = document.getElementById('input-entropy').value;
+            const sim = document.getElementById('switch-simulation').checked;
+
+            try {
+                const res = await fetch('/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        files_per_minute: parseInt(fpm),
+                        renames: parseInt(renames),
+                        entropy_high: parseFloat(entropy),
+                        simulation_mode: sim
+                    })
+                });
+                const data = await res.json();
+                if (data.updated) {
+                    bootstrap.Modal.getInstance(document.getElementById('settingsModal')).hide();
+                    fetchDashboardData();
+                }
+            } catch (e) {
+                alert("Failed to update settings: " + e.message);
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            fetchDashboardData();
+            setInterval(fetchDashboardData, 3000); // 3-second auto refresh
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

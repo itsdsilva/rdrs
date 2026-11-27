@@ -1,0 +1,27 @@
+2026-11-27 19:41:13.648 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.
+2026-11-27 19:41:14.229 | INFO     | app.core.logger:113 - RDRS Appliance initialized in SIMULATION mode.
+2026-11-27 19:41:46.123 | ERROR    | app.core.logger:125 - Error processing file event: Object of type datetime is not JSON serializable
+2026-11-27 19:42:00.083 | ERROR    | app.core.logger:125 - Error processing file event: Object of type datetime is not JSON serializable
+2026-11-27 19:43:40.479 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.
+2026-11-27 19:43:41.802 | INFO     | app.core.logger:119 - RDRS Appliance initialized in SIMULATION mode.
+2026-11-27 19:43:52.420 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.
+2026-11-27 19:44:04.938 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.
+2026-11-27 19:44:07.070 | INFO     | app.core.logger:119 - RDRS Appliance initialized in SIMULATION mode.
+2026-11-27 19:44:09.939 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.
+2026-11-27 19:44:45.939 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.
+2026-11-27 19:44:47.488 | INFO     | app.core.logger:119 - Active file monitor watching: C:\Users\dsilv\AppData\Local\Temp\tmpr3gpuiea
+2026-11-27 19:44:49.011 | INFO     | app.core.logger:119 - File monitor stopped.
+2026-11-27 19:44:49.676 | INFO     | app.core.logger:119 - RDRS Appliance initialized in SIMULATION mode.
+2026-11-27 19:44:54.764 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.
+2026-11-27 19:45:28.682 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.
+2026-11-27 19:45:29.126 | INFO     | app.core.logger:119 - Active file monitor watching: C:\Users\dsilv\AppData\Local\Temp\tmp8rul49gf
+2026-11-27 19:45:30.133 | INFO     | app.core.logger:119 - File monitor stopped.
+2026-11-27 19:45:32.666 | INFO     | app.core.logger:119 - RDRS Appliance initialized in SIMULATION mode.
+2026-11-27 19:45:35.737 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.
+2026-11-27 19:46:00.109 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.
+2026-11-27 19:46:02.802 | INFO     | app.core.logger:119 - RDRS Appliance initialized in SIMULATION mode.
+2026-11-27 19:47:40.923 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.
+2026-11-27 19:47:41.244 | INFO     | app.core.logger:119 - Active file monitor watching: C:\Users\dsilv\AppData\Local\Temp\tmpz0oasr1w
+2026-11-27 19:47:42.258 | INFO     | app.core.logger:119 - File monitor stopped.
+2026-11-27 19:47:42.435 | INFO     | app.core.logger:119 - RDRS Appliance initialized in SIMULATION mode.
+2026-11-27 19:47:44.529 | INFO     | app.core.logger:101 - RDRS Logging initialized across all 5 rotating sinks.

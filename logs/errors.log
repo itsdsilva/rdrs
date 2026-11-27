@@ -1,0 +1,2 @@
+2026-11-27 19:41:46.123 | ERROR    | app.core.logger:125 - Error processing file event: Object of type datetime is not JSON serializable
+2026-11-27 19:42:00.083 | ERROR    | app.core.logger:125 - Error processing file event: Object of type datetime is not JSON serializable
