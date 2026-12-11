@@ -71,7 +71,7 @@ Testing was structured across three tiers:
    - Automated simulated attack generating throwaway files, overwriting with 25 KB high-entropy random bytes, and batch-renaming to `.locked`.
    - Verified that the pipeline escalated threat score to **Critical (100.0)**, created an incident in SQLite, preserved 100% of affected files in `data/quarantine/`, generated all 4 reports, and logged actions to `alerts.log` and `audit.log`.
 
-**Test Suite Coverage**: **37 passed tests with 89% code coverage**.
+**Test Suite Coverage**: **40 passed tests with 90% code coverage**.
 
 ---
 

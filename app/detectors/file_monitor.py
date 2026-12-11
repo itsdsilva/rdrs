@@ -51,8 +51,8 @@ class RDRSFileEventHandler(FileSystemEventHandler):
         entropy = 0.0
         size_bytes = 0
 
-        # Calculate initial entropy for created or modified files
-        if event_type in ("created", "modified"):
+        # Calculate entropy and size for created, modified, or moved (destination) files
+        if event_type in ("created", "modified", "moved"):
             try:
                 p = Path(path)
                 if p.is_file():

@@ -1,47 +1,12 @@
-2026-11-27 19:41:13.650 | AUDIT | Configuration dynamically updated via API: {'files_per_minute': 25, 'simulation_mode': True}
-2026-11-27 19:41:46.113 | AUDIT | CRITICAL INCIDENT INITIATED. Threat Score: 100.0. Fired Rules: ['rapid_encryption', 'mass_rename', 'high_entropy', 'unknown_program']
-2026-11-27 19:41:46.121 | AUDIT | Evidence preserved: 4 files copied to quarantine directory: C:\Users\dsilv\AppData\Local\Temp\tmpe_noigyl\quarantine\incident_20261127_141146. Original files remain untouched.
-2026-11-27 19:41:46.122 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 0 (System Idle Process). System remains defensive and harmless.
-2026-11-27 19:41:59.839 | AUDIT | CRITICAL INCIDENT INITIATED. Threat Score: 100.0. Fired Rules: ['rapid_encryption', 'mass_rename', 'high_entropy', 'unknown_program']
-2026-11-27 19:42:00.082 | AUDIT | Evidence preserved: 8 files copied to quarantine directory: C:\Users\dsilv\AppData\Local\Temp\tmpe_noigyl\quarantine\incident_20261127_141159. Original files remain untouched.
-2026-11-27 19:42:00.083 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 0 (System Idle Process). System remains defensive and harmless.
-2026-11-27 19:43:40.480 | AUDIT | Configuration dynamically updated via API: {'files_per_minute': 25, 'simulation_mode': True}
-2026-11-27 19:43:50.675 | AUDIT | CRITICAL INCIDENT INITIATED. Threat Score: 100.0. Fired Rules: ['rapid_encryption', 'mass_rename', 'high_entropy', 'unknown_program']
-2026-11-27 19:43:50.690 | AUDIT | Evidence preserved: 4 files copied to quarantine directory: C:\Users\dsilv\AppData\Local\Temp\tmpnr45fr50\quarantine\incident_20261127_141350. Original files remain untouched.
-2026-11-27 19:43:50.691 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 0 (System Idle Process). System remains defensive and harmless.
-2026-11-27 19:43:50.778 | AUDIT | Incident #1 successfully created and committed to database.
-2026-11-27 19:43:50.852 | AUDIT | Automated incident reports generated for Incident #1: ['json', 'csv', 'html', 'pdf']
-2026-11-27 19:43:52.551 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 37096 (pytest.exe). System remains defensive and harmless.
-2026-11-27 19:44:04.939 | AUDIT | Configuration dynamically updated via API: {'files_per_minute': 25, 'simulation_mode': True}
-2026-11-27 19:44:08.523 | AUDIT | CRITICAL INCIDENT INITIATED. Threat Score: 100.0. Fired Rules: ['rapid_encryption', 'mass_rename', 'high_entropy', 'unknown_program']
-2026-11-27 19:44:08.536 | AUDIT | Evidence preserved: 4 files copied to quarantine directory: C:\Users\dsilv\AppData\Local\Temp\tmp06pqrcr0\quarantine\incident_20261127_141408. Original files remain untouched.
-2026-11-27 19:44:08.536 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 0 (System Idle Process). System remains defensive and harmless.
-2026-11-27 19:44:08.558 | AUDIT | Incident #1 successfully created and committed to database.
-2026-11-27 19:44:08.676 | AUDIT | Automated incident reports generated for Incident #1: ['json', 'csv', 'html', 'pdf']
-2026-11-27 19:44:11.384 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 8392 (pytest.exe). System remains defensive and harmless.
-2026-11-27 19:44:45.941 | AUDIT | Configuration dynamically updated via API: {'files_per_minute': 25, 'renames': 12, 'extension_changes': 6, 'entropy_high': 7.6, 'simulation_mode': True, 'terminate_process': False}
-2026-11-27 19:44:51.573 | AUDIT | CRITICAL INCIDENT INITIATED. Threat Score: 100.0. Fired Rules: ['rapid_encryption', 'mass_rename', 'high_entropy', 'unknown_program']
-2026-11-27 19:44:51.588 | AUDIT | Evidence preserved: 4 files copied to quarantine directory: C:\Users\dsilv\AppData\Local\Temp\tmpvfn9mgrg\quarantine\incident_20261127_141451. Original files remain untouched.
-2026-11-27 19:44:51.588 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 0 (System Idle Process). System remains defensive and harmless.
-2026-11-27 19:44:51.701 | AUDIT | Incident #1 successfully created and committed to database.
-2026-11-27 19:44:51.777 | AUDIT | Automated incident reports generated for Incident #1: ['json', 'csv', 'html', 'pdf']
-2026-11-27 19:44:54.765 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 31384 (pytest.exe). System remains defensive and harmless.
-2026-11-27 19:45:28.684 | AUDIT | Configuration dynamically updated via API: {'files_per_minute': 25, 'renames': 12, 'extension_changes': 6, 'entropy_high': 7.6, 'simulation_mode': True, 'terminate_process': False}
-2026-11-27 19:45:34.378 | AUDIT | CRITICAL INCIDENT INITIATED. Threat Score: 100.0. Fired Rules: ['rapid_encryption', 'mass_rename', 'high_entropy', 'unknown_program']
-2026-11-27 19:45:34.386 | AUDIT | Evidence preserved: 4 files copied to quarantine directory: C:\Users\dsilv\AppData\Local\Temp\tmptya1m39g\quarantine\incident_20261127_141534. Original files remain untouched.
-2026-11-27 19:45:34.387 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 0 (System Idle Process). System remains defensive and harmless.
-2026-11-27 19:45:34.403 | AUDIT | Incident #1 successfully created and committed to database.
-2026-11-27 19:45:34.505 | AUDIT | Automated incident reports generated for Incident #1: ['json', 'csv', 'html', 'pdf']
-2026-11-27 19:45:35.738 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 30500 (pytest.exe). System remains defensive and harmless.
-2026-11-27 19:46:10.385 | AUDIT | CRITICAL INCIDENT INITIATED. Threat Score: 80.0. Fired Rules: ['rapid_encryption', 'mass_rename', 'unknown_program']
-2026-11-27 19:46:10.426 | AUDIT | Evidence preserved: 24 files copied to quarantine directory: data\quarantine\incident_20261127_141610. Original files remain untouched.
-2026-11-27 19:46:10.427 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 0 (System Idle Process). System remains defensive and harmless.
-2026-11-27 19:46:10.461 | AUDIT | Incident #3 successfully created and committed to database.
-2026-11-27 19:46:10.536 | AUDIT | Automated incident reports generated for Incident #3: ['json', 'csv', 'html', 'pdf']
-2026-11-27 19:47:40.924 | AUDIT | Configuration dynamically updated via API: {'files_per_minute': 25, 'renames': 12, 'extension_changes': 6, 'entropy_high': 7.6, 'simulation_mode': True, 'terminate_process': False}
-2026-11-27 19:47:43.367 | AUDIT | CRITICAL INCIDENT INITIATED. Threat Score: 100.0. Fired Rules: ['rapid_encryption', 'mass_rename', 'high_entropy', 'unknown_program']
-2026-11-27 19:47:43.377 | AUDIT | Evidence preserved: 4 files copied to quarantine directory: C:\Users\dsilv\AppData\Local\Temp\tmptk02dncl\quarantine\incident_20261127_141743. Original files remain untouched.
-2026-11-27 19:47:43.377 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 0 (System Idle Process). System remains defensive and harmless.
-2026-11-27 19:47:43.389 | AUDIT | Incident #1 successfully created and committed to database.
-2026-11-27 19:47:43.433 | AUDIT | Automated incident reports generated for Incident #1: ['json', 'csv', 'html', 'pdf']
-2026-11-27 19:47:44.529 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 39988 (pytest.exe). System remains defensive and harmless.
+2026-12-11 11:12:31.946 | AUDIT | CRITICAL INCIDENT INITIATED. Threat Score: 80.0. Fired Rules: ['rapid_encryption', 'mass_rename', 'unknown_program']
+2026-12-11 11:12:31.959 | AUDIT | Evidence preserved: 5 files copied to quarantine directory: data\quarantine\incident_20261211_054231. Original files remain untouched.
+2026-12-11 11:12:31.959 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 5124 (MsMpEng.exe). System remains defensive and harmless.
+2026-12-11 11:12:31.971 | AUDIT | Incident #1 successfully created and committed to database.
+2026-12-11 11:12:32.009 | AUDIT | Automated incident reports generated for Incident #1: ['json', 'csv', 'html', 'pdf']
+2026-12-11 11:16:15.521 | AUDIT | Configuration dynamically updated via API: {'files_per_minute': 25, 'renames': 12, 'extension_changes': 6, 'entropy_high': 7.6, 'simulation_mode': True, 'terminate_process': False}
+2026-12-11 11:16:18.059 | AUDIT | CRITICAL INCIDENT INITIATED. Threat Score: 100.0. Fired Rules: ['rapid_encryption', 'mass_rename', 'high_entropy', 'unknown_program']
+2026-12-11 11:16:18.068 | AUDIT | Evidence preserved: 4 files copied to quarantine directory: C:\Users\dsilv\AppData\Local\Temp\tmpjv_wbly_\quarantine\incident_20261211_054618. Original files remain untouched.
+2026-12-11 11:16:18.068 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 5124 (MsMpEng.exe). System remains defensive and harmless.
+2026-12-11 11:16:18.080 | AUDIT | Incident #1 successfully created and committed to database.
+2026-12-11 11:16:18.139 | AUDIT | Automated incident reports generated for Incident #1: ['json', 'csv', 'html', 'pdf']
+2026-12-11 11:16:19.094 | AUDIT | [SIMULATION MODE] Defensive action simulated: Would terminate suspect process PID 18772 (pytest.exe). System remains defensive and harmless.

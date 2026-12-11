@@ -88,3 +88,20 @@ class AuditLogModel(Base):
     )
     action: Mapped[str] = mapped_column(String(100), nullable=False)
     details: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class ScoreModel(Base):
+    """Threat score history evaluated over sliding time windows."""
+    __tablename__ = "scores"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    timestamp: Mapped[datetime] = mapped_column(
+        DateTime, default=lambda: datetime.now(timezone.utc), index=True
+    )
+    score: Mapped[float] = mapped_column(Float, nullable=False)
+    level: Mapped[str] = mapped_column(String(50), nullable=False)
+    fired_rules: Mapped[str] = mapped_column(Text, default="[]")
+    files_per_minute: Mapped[int] = mapped_column(Integer, default=0)
+    renames: Mapped[int] = mapped_column(Integer, default=0)
+    extension_changes: Mapped[int] = mapped_column(Integer, default=0)
+    avg_entropy: Mapped[float] = mapped_column(Float, default=0.0)

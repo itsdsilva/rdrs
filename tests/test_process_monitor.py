@@ -23,6 +23,14 @@ def test_process_monitor_get_top_processes():
     procs = pm.get_top_processes(limit=5)
     assert len(procs) > 0
     assert all(isinstance(p, ProcessSnapshot) for p in procs)
+    assert all(p.pid not in (0, 4) for p in procs)
+
+
+def test_process_monitor_excludes_kernel_idle():
+    pm = ProcessMonitor()
+    assert pm._is_kernel_pseudo_process(0, "System Idle Process") is True
+    assert pm._is_kernel_pseudo_process(4, "System") is True
+    assert pm._is_kernel_pseudo_process(1234, "notepad.exe") is False
 
 
 def test_process_monitor_simulation_mitigation():

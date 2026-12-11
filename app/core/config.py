@@ -67,6 +67,7 @@ class AppConfig(BaseModel):
             "cmd.exe",
             "powershell.exe",
             "System",
+            "System Idle Process",
             "Registry",
         ]
     )

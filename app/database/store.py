@@ -15,6 +15,7 @@ from app.database.models import (
     EventModel,
     IncidentModel,
     ProcessSnapshotModel,
+    ScoreModel,
 )
 
 
@@ -184,6 +185,61 @@ class Store:
         finally:
             session.close()
 
+    def add_score(
+        self,
+        score: float,
+        level: str,
+        fired_rules: Optional[List[str]] = None,
+        files_per_minute: int = 0,
+        renames: int = 0,
+        extension_changes: int = 0,
+        avg_entropy: float = 0.0,
+    ) -> int:
+        """Store an evaluated threat score snapshot."""
+        session = self._get_session()
+        try:
+            model = ScoreModel(
+                timestamp=datetime.now(timezone.utc),
+                score=score,
+                level=level,
+                fired_rules=json.dumps(fired_rules or []),
+                files_per_minute=files_per_minute,
+                renames=renames,
+                extension_changes=extension_changes,
+                avg_entropy=avg_entropy,
+            )
+            session.add(model)
+            session.commit()
+            return model.id
+        except Exception:
+            session.rollback()
+            raise
+        finally:
+            session.close()
+
+    def recent_scores(self, limit: int = 50) -> List[Dict[str, Any]]:
+        """Retrieve recent threat score evaluations."""
+        session = self._get_session()
+        try:
+            stmt = select(ScoreModel).order_by(desc(ScoreModel.id)).limit(limit)
+            rows = session.scalars(stmt).all()
+            return [
+                {
+                    "id": r.id,
+                    "timestamp": r.timestamp.isoformat() if r.timestamp else None,
+                    "score": r.score,
+                    "level": r.level,
+                    "fired_rules": json.loads(r.fired_rules or "[]"),
+                    "files_per_minute": r.files_per_minute,
+                    "renames": r.renames,
+                    "extension_changes": r.extension_changes,
+                    "avg_entropy": r.avg_entropy,
+                }
+                for r in rows
+            ]
+        finally:
+            session.close()
+
     def recent_events(
         self,
         limit: int = 50,
@@ -325,7 +381,7 @@ class Store:
         try:
             stmt = (
                 select(EventModel.path, func.count(EventModel.id).label("mod_count"), func.max(EventModel.entropy).label("max_entropy"))
-                .where(EventModel.type.in_(["created", "modified"]))
+                .where(EventModel.type.in_(["created", "modified", "moved"]))
                 .group_by(EventModel.path)
                 .order_by(desc("mod_count"))
                 .limit(limit_val)

@@ -365,13 +365,18 @@ class ReportGenerator:
         if not self.output_dir.exists():
             return []
 
-        for p in sorted(self.output_dir.glob("incident_report_*"), key=lambda x: x.stat().st_mtime, reverse=True):
-            stat = p.stat()
-            reports.append({
-                "filename": p.name,
-                "format": p.suffix.replace(".", "").upper(),
-                "size_bytes": stat.st_size,
-                "created_at": datetime.fromtimestamp(stat.st_ctime, tz=timezone.utc).isoformat(),
-                "path": str(p.resolve()),
-            })
+        seen = set()
+        for pattern in ("incident_*.json", "incident_*.csv", "incident_*.html", "incident_*.pdf"):
+            for p in self.output_dir.glob(pattern):
+                if p.name not in seen:
+                    seen.add(p.name)
+                    stat = p.stat()
+                    reports.append({
+                        "filename": p.name,
+                        "format": p.suffix.replace(".", "").upper(),
+                        "size_bytes": stat.st_size,
+                        "created_at": datetime.fromtimestamp(stat.st_ctime, tz=timezone.utc).isoformat(),
+                        "path": str(p.resolve()),
+                    })
+        reports.sort(key=lambda r: r["created_at"], reverse=True)
         return reports

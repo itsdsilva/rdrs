@@ -1,49 +1,69 @@
+# Ransomware Detection & Response System (RDRS) Configuration
+
+# Folders to monitor in real-time
 watch:
   folders:
-  - ./data/sandbox
+    - ./data/sandbox
   recursive: true
   exclude_patterns:
-  - '*.tmp'
-  - '*.crdownload'
+    - "*.tmp"
+    - "*.crdownload"
+
+# Detection threshold settings
 thresholds:
-  files_per_minute: 25
-  renames: 12
-  extension_changes: 6
-  entropy_high: 7.6
+  files_per_minute: 20
+  renames: 10
+  extension_changes: 5
+  entropy_high: 7.5
   cpu_spike_percent: 70.0
+
+# Threat scoring weights (sum capped at 100)
 weights:
   rapid_encryption: 40
   mass_rename: 30
   high_entropy: 25
   cpu_spike: 15
   unknown_program: 10
+
+# Sliding analysis window in seconds
 window_seconds: 60
+
+# Response actions
 simulation_mode: true
 terminate_process: false
+
+# Storage paths
 database: ./data/rdrs.db
 quarantine: ./data/quarantine
 reports_dir: ./reports
+
+# Known ransomware extensions for heuristic detection
 suspicious_extensions:
-- .locked
-- .crypto
-- .crypted
-- .enc
-- .wnry
-- .ransom
-- .encrypted
-- .dark
-- .payme
+  - .locked
+  - .crypto
+  - .crypted
+  - .enc
+  - .wnry
+  - .ransom
+  - .encrypted
+  - .dark
+  - .payme
+
+# Trusted processes baseline
 trusted_processes:
-- explorer.exe
-- svchost.exe
-- python.exe
-- code.exe
-- cmd.exe
-- powershell.exe
-- System
-- Registry
+  - explorer.exe
+  - svchost.exe
+  - python.exe
+  - code.exe
+  - cmd.exe
+  - powershell.exe
+  - System
+  - System Idle Process
+  - Registry
+
+# Logging configuration (Loguru rotating loggers)
 logging:
   directory: ./logs
-  rotation: 10 MB
-  retention: 7 days
-  level: INFO
+  rotation: "10 MB"
+  retention: "7 days"
+  level: "INFO"

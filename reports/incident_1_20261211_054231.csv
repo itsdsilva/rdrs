@@ -1,0 +1,68 @@
+RDRS INCIDENT REPORT,ID: 1,Generated: 2026-12-11T05:42:31.975826+00:00
+Threat Score,80.0,Threat Level,Critical
+Suspect Process,MsMpEng.exe,PID,5124
+
+SECTION,AFFECTED FILES
+Index,File Path,Quarantine Status
+1,C:\Users\dsilv\rdrs\data\sandbox\user_document_0.txt,Quarantined Copy Preserved
+2,C:\Users\dsilv\rdrs\data\sandbox\user_document_1.txt,Quarantined Copy Preserved
+3,C:\Users\dsilv\rdrs\data\sandbox\user_document_2.txt,Quarantined Copy Preserved
+4,C:\Users\dsilv\rdrs\data\sandbox\user_document_3.txt,Quarantined Copy Preserved
+5,C:\Users\dsilv\rdrs\data\sandbox\user_document_4.txt,Quarantined Copy Preserved
+6,C:\Users\dsilv\rdrs\data\sandbox\user_document_5.txt,Quarantined Copy Preserved
+7,C:\Users\dsilv\rdrs\data\sandbox\user_document_6.txt,Quarantined Copy Preserved
+8,C:\Users\dsilv\rdrs\data\sandbox\user_document_7.txt,Quarantined Copy Preserved
+9,C:\Users\dsilv\rdrs\data\sandbox\user_document_8.txt,Quarantined Copy Preserved
+10,C:\Users\dsilv\rdrs\data\sandbox\user_document_9.txt,Quarantined Copy Preserved
+11,C:\Users\dsilv\rdrs\data\sandbox\user_document_10.txt,Quarantined Copy Preserved
+12,C:\Users\dsilv\rdrs\data\sandbox\user_document_11.txt,Quarantined Copy Preserved
+13,C:\Users\dsilv\rdrs\data\sandbox\user_document_12.txt,Quarantined Copy Preserved
+14,C:\Users\dsilv\rdrs\data\sandbox\user_document_13.txt,Quarantined Copy Preserved
+15,C:\Users\dsilv\rdrs\data\sandbox\user_document_14.txt,Quarantined Copy Preserved
+16,C:\Users\dsilv\rdrs\data\sandbox\user_document_15.txt,Quarantined Copy Preserved
+17,C:\Users\dsilv\rdrs\data\sandbox\user_document_16.txt,Quarantined Copy Preserved
+18,C:\Users\dsilv\rdrs\data\sandbox\user_document_17.txt,Quarantined Copy Preserved
+19,C:\Users\dsilv\rdrs\data\sandbox\user_document_18.txt,Quarantined Copy Preserved
+20,C:\Users\dsilv\rdrs\data\sandbox\user_document_19.txt,Quarantined Copy Preserved
+21,C:\Users\dsilv\rdrs\data\sandbox\user_document_20.txt,Quarantined Copy Preserved
+22,C:\Users\dsilv\rdrs\data\sandbox\user_document_21.txt,Quarantined Copy Preserved
+23,C:\Users\dsilv\rdrs\data\sandbox\user_document_22.txt,Quarantined Copy Preserved
+24,C:\Users\dsilv\rdrs\data\sandbox\user_document_23.txt,Quarantined Copy Preserved
+25,C:\Users\dsilv\rdrs\data\sandbox\user_document_24.txt,Quarantined Copy Preserved
+26,C:\Users\dsilv\rdrs\data\sandbox\user_document_25.txt,Quarantined Copy Preserved
+27,C:\Users\dsilv\rdrs\data\sandbox\user_document_26.txt,Quarantined Copy Preserved
+28,C:\Users\dsilv\rdrs\data\sandbox\user_document_27.txt,Quarantined Copy Preserved
+29,C:\Users\dsilv\rdrs\data\sandbox\user_document_28.txt,Quarantined Copy Preserved
+30,C:\Users\dsilv\rdrs\data\sandbox\user_document_29.txt,Quarantined Copy Preserved
+31,C:\Users\dsilv\rdrs\data\sandbox\user_document_30.txt,Quarantined Copy Preserved
+32,C:\Users\dsilv\rdrs\data\sandbox\user_document_31.txt,Quarantined Copy Preserved
+33,C:\Users\dsilv\rdrs\data\sandbox\user_document_32.txt,Quarantined Copy Preserved
+34,C:\Users\dsilv\rdrs\data\sandbox\user_document_33.txt,Quarantined Copy Preserved
+35,C:\Users\dsilv\rdrs\data\sandbox\user_document_34.txt,Quarantined Copy Preserved
+36,C:\Users\dsilv\rdrs\data\sandbox\user_document_35.txt,Quarantined Copy Preserved
+37,C:\Users\dsilv\rdrs\data\sandbox\user_document_36.txt,Quarantined Copy Preserved
+38,C:\Users\dsilv\rdrs\data\sandbox\user_document_37.txt,Quarantined Copy Preserved
+39,C:\Users\dsilv\rdrs\data\sandbox\user_document_38.txt,Quarantined Copy Preserved
+40,C:\Users\dsilv\rdrs\data\sandbox\user_document_39.txt,Quarantined Copy Preserved
+41,C:\Users\dsilv\rdrs\data\sandbox\user_document_40.txt,Quarantined Copy Preserved
+42,C:\Users\dsilv\rdrs\data\sandbox\user_document_41.txt,Quarantined Copy Preserved
+43,C:\Users\dsilv\rdrs\data\sandbox\user_document_42.txt,Quarantined Copy Preserved
+44,C:\Users\dsilv\rdrs\data\sandbox\user_document_43.txt,Quarantined Copy Preserved
+45,C:\Users\dsilv\rdrs\data\sandbox\user_document_44.txt,Quarantined Copy Preserved
+46,C:\Users\dsilv\rdrs\data\sandbox\user_document_45.txt,Quarantined Copy Preserved
+47,C:\Users\dsilv\rdrs\data\sandbox\user_document_46.txt,Quarantined Copy Preserved
+48,C:\Users\dsilv\rdrs\data\sandbox\user_document_47.txt,Quarantined Copy Preserved
+49,C:\Users\dsilv\rdrs\data\sandbox\user_document_48.txt,Quarantined Copy Preserved
+50,C:\Users\dsilv\rdrs\data\sandbox\user_document_49.txt,Quarantined Copy Preserved
+51,C:\Users\dsilv\rdrs\data\sandbox\user_document_0.locked,Quarantined Copy Preserved
+52,C:\Users\dsilv\rdrs\data\sandbox\user_document_1.locked,Quarantined Copy Preserved
+53,C:\Users\dsilv\rdrs\data\sandbox\user_document_2.locked,Quarantined Copy Preserved
+54,C:\Users\dsilv\rdrs\data\sandbox\user_document_3.locked,Quarantined Copy Preserved
+55,C:\Users\dsilv\rdrs\data\sandbox\user_document_4.locked,Quarantined Copy Preserved
+
+SECTION,RECOMMENDATIONS
+Recommendation,Network Isolation: Isolate this endpoint immediately to prevent lateral ransomware spread.
+Recommendation,Process Containment: Verify and terminate the suspect process tree if verified malicious.
+Recommendation,Evidence Analysis: Examine quarantined artifact copies in an isolated sandbox environment.
+Recommendation,Backup Restoration: Restore affected user directories from the latest offline/immutable snapshot.
+Recommendation,Credential Rotation: Rotate local and domain credentials potentially exposed to the suspect process.

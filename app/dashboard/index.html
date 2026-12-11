@@ -124,6 +124,9 @@
             </div>
 
             <div class="d-flex align-items-center gap-2">
+                <span id="cpu-badge" class="badge bg-secondary-subtle text-light border border-secondary">
+                    <i class="fa-solid fa-microchip me-1"></i> CPU: 0.0%
+                </span>
                 <span id="simulation-badge" class="badge bg-success-subtle text-success border border-success">
                     <i class="fa-solid fa-shield-cat me-1"></i> SIMULATION MODE: ON
                 </span>
@@ -212,7 +215,7 @@
             <div class="col-lg-8">
                 <div class="card card-soc p-3 h-100">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="metric-title"><i class="fa-solid fa-chart-line me-1 text-primary"></i> Real-Time Threat Score & Shannon Entropy Trend</span>
+                        <span class="metric-title"><i class="fa-solid fa-chart-line me-1 text-primary"></i> Real-Time Threat Score, CPU % &amp; Shannon Entropy Chart</span>
                         <span class="badge bg-secondary-subtle text-secondary" style="font-size: 0.7rem;">LIVE REFRESH 3s</span>
                     </div>
                     <div style="height: 250px;">
@@ -366,10 +369,11 @@
 
         const timeLabels = [];
         const scoreHistory = [];
+        const cpuHistory = [];
         const entropyHistory = [];
 
         function initCharts() {
-            // 1. Timeline Chart
+            // 1. Timeline Chart (Threat Score, System CPU %, Shannon Entropy)
             const ctxTimeline = document.getElementById('timelineChart').getContext('2d');
             timelineChart = new Chart(ctxTimeline, {
                 type: 'line',
@@ -383,6 +387,15 @@
                             backgroundColor: 'rgba(239, 68, 68, 0.1)',
                             borderWidth: 2,
                             fill: true,
+                            tension: 0.3,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'CPU Usage (%)',
+                            data: cpuHistory,
+                            borderColor: '#f59e0b',
+                            backgroundColor: 'transparent',
+                            borderWidth: 2,
                             tension: 0.3,
                             yAxisID: 'y'
                         },
@@ -482,6 +495,13 @@
                 container.innerHTML = firedRules.map(r => `<span class="badge bg-danger-subtle text-danger border border-danger me-1">${r}</span>`).join('');
             } else {
                 container.innerText = "No anomalous rules triggered.";
+            }
+
+            // CPU badge
+            const cpu = status.system_metrics ? status.system_metrics.cpu_percent : 0.0;
+            const cpuBadge = document.getElementById('cpu-badge');
+            if (cpuBadge) {
+                cpuBadge.innerHTML = `<i class="fa-solid fa-microchip me-1"></i> CPU: ${cpu.toFixed(1)}%`;
             }
 
             // Simulation mode
@@ -605,15 +625,20 @@
             if (timeLabels.length > 20) {
                 timeLabels.shift();
                 scoreHistory.shift();
+                cpuHistory.shift();
                 entropyHistory.shift();
             }
 
             timeLabels.push(timeStr);
             scoreHistory.push(status.threat_score || 0.0);
+            const cpu = status.system_metrics ? (status.system_metrics.cpu_percent || 0.0) : 0.0;
+            cpuHistory.push(cpu);
 
-            // Compute recent avg entropy from top files or 0
+            // Use live window avg_entropy if available, else fallback to top modified file max entropy
             const topFiles = stats.top_modified_files || [];
-            const avgEnt = topFiles.length > 0 ? topFiles[0].max_entropy : 0.0;
+            const avgEnt = (status.avg_entropy && status.avg_entropy > 0)
+                ? status.avg_entropy
+                : (topFiles.length > 0 ? topFiles[0].max_entropy : 0.0);
             entropyHistory.push(avgEnt);
 
             timelineChart.update();

@@ -94,6 +94,8 @@ class DetectionEngine:
         changed_extensions_list = []
 
         for e in events_list:
+            if e.event_type == "deleted":
+                continue
             is_change = False
             if e.old_ext is not None and e.ext != e.old_ext:
                 is_change = True
@@ -105,9 +107,11 @@ class DetectionEngine:
                 if e.ext:
                     changed_extensions_list.append(e.ext)
 
-        # Calculate average entropy for modified/created files with valid entropy
-        entropies = [e.entropy for e in modified if e.entropy > 0.0]
-        avg_ent = round(sum(entropies) / len(entropies), 2) if entropies else 0.0
+        # Calculate average entropy across the most recent 20 newly written/moved files
+        # so an active encryption burst isn't diluted by earlier benign activity in the window
+        entropy_candidates = [e for e in events_list if e.event_type in ("created", "modified", "moved") and e.entropy > 0.0]
+        recent_entropies = [e.entropy for e in entropy_candidates[-20:]]
+        avg_ent = round(sum(recent_entropies) / len(recent_entropies), 2) if recent_entropies else 0.0
 
         # Files per minute rate:
         # Scale the modified count in the window to a per-minute rate
@@ -125,7 +129,7 @@ class DetectionEngine:
                 "window_events_count": len(events_list),
                 "modified_count": len(modified),
                 "renames_count": len(renames),
-                "high_entropy_count": sum(1 for ent in entropies if ent >= self.config.thresholds.entropy_high),
+                "high_entropy_count": sum(1 for ent in recent_entropies if ent >= self.config.thresholds.entropy_high),
                 "detected_extensions": list(set(changed_extensions_list)),
             },
         )

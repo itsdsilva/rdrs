@@ -59,18 +59,32 @@ def test_api_incidents():
 def test_api_reports_download():
     # Generate a sample report to download
     fake_inc = {"id": 999, "score": 90.0, "level": "Critical", "affected_files": [], "suspect_process": {}}
-    json_path = REPORT_GEN.generate_json_report(fake_inc, "test_api_rep.json")
+    json_path = Path(REPORT_GEN.generate_json_report(fake_inc, "incident_test_api_rep.json"))
+    try:
+        res_reports = client.get("/reports")
+        assert res_reports.status_code == 200
+        assert isinstance(res_reports.json(), list)
+        assert any(r["filename"] == "incident_test_api_rep.json" for r in res_reports.json())
 
-    res_reports = client.get("/reports")
-    assert res_reports.status_code == 200
-    assert isinstance(res_reports.json(), list)
+        res_view = client.get("/reports/view/incident_test_api_rep.json")
+        assert res_view.status_code == 200
+        assert res_view.json()["incident"]["id"] == 999
 
-    res_dl = client.get("/reports/download/test_api_rep.json")
-    assert res_dl.status_code == 200
-    assert res_dl.json()["incident"]["id"] == 999
+        res_dl = client.get("/reports/download/incident_test_api_rep.json")
+        assert res_dl.status_code == 200
+        assert res_dl.json()["incident"]["id"] == 999
 
-    res_dl_404 = client.get("/reports/download/non_existent_report_xyz.pdf")
-    assert res_dl_404.status_code == 404
+        res_dl_404 = client.get("/reports/download/non_existent_report_xyz.pdf")
+        assert res_dl_404.status_code == 404
+    finally:
+        if json_path.exists():
+            json_path.unlink()
+
+
+def test_api_scores():
+    res_scores = client.get("/scores?limit=5")
+    assert res_scores.status_code == 200
+    assert isinstance(res_scores.json(), list)
 
 
 def test_api_processes_and_stats():
@@ -85,30 +99,41 @@ def test_api_processes_and_stats():
     assert "total_alerts" in data
 
 
-def test_api_scan():
-    response = client.post("/scan", json={})
+def test_api_scan(tmp_path):
+    # Create a suspicious high-entropy .locked file and scan tmp_path
+    import os
+    suspicious_file = tmp_path / "payload.locked"
+    suspicious_file.write_bytes(os.urandom(5000))
+    response = client.post("/scan", json={"target_path": str(tmp_path)})
     assert response.status_code == 200
     data = response.json()
     assert data["success"] is True
-    assert "scanned_files" in data
+    assert data["scanned_files"] == 1
+    assert data["suspicious_count"] == 1
 
 
 def test_api_settings_update():
-    response = client.post(
-        "/settings",
-        json={
-            "files_per_minute": 25,
-            "renames": 12,
-            "extension_changes": 6,
-            "entropy_high": 7.6,
-            "simulation_mode": True,
-            "terminate_process": False,
-        },
-    )
-    assert response.status_code == 200
-    data = response.json()
-    assert data["updated"] is True
-    assert data["current_config"]["thresholds"]["files_per_minute"] == 25
+    cfg_path = Path("config.yaml")
+    original_cfg = cfg_path.read_text(encoding="utf-8") if cfg_path.exists() else None
+    try:
+        response = client.post(
+            "/settings",
+            json={
+                "files_per_minute": 25,
+                "renames": 12,
+                "extension_changes": 6,
+                "entropy_high": 7.6,
+                "simulation_mode": True,
+                "terminate_process": False,
+            },
+        )
+        assert response.status_code == 200
+        data = response.json()
+        assert data["updated"] is True
+        assert data["current_config"]["thresholds"]["files_per_minute"] == 25
+    finally:
+        if original_cfg is not None:
+            cfg_path.write_text(original_cfg, encoding="utf-8")
 
 
 def test_api_dashboard_html():

@@ -91,6 +91,8 @@ class RDRSService:
             if now - self._last_proc_scan > 3.0:
                 self._cached_cpu_spike = self.process_monitor.check_cpu_spike()
                 self._cached_suspect = self.process_monitor.find_suspect_process()
+                if self._cached_suspect:
+                    self.store.add_process_snapshot(self._cached_suspect)
                 self._last_proc_scan = now
 
             cpu_spike = self._cached_cpu_spike
@@ -106,12 +108,25 @@ class RDRSService:
             )
             score_res = evaluate_signals(signals, self.cfg)
 
+            # Persist score snapshot on non-zero scores or periodic intervals
+            if score_res.score > 0 or self.event_count % 5 == 1:
+                self.store.add_score(
+                    score=score_res.score,
+                    level=score_res.level,
+                    fired_rules=score_res.fired_rules,
+                    files_per_minute=signals.files_per_minute,
+                    renames=signals.renames,
+                    extension_changes=signals.extension_changes,
+                    avg_entropy=signals.avg_entropy,
+                )
+
             # Synchronize state with API & Dashboard
             update_engine_state(
                 score=score_res.score,
                 level=score_res.level,
                 fired_rules=score_res.fired_rules,
-                event_count=self.event_count,
+                event_count=len(self.engine.events),
+                avg_entropy=signals.avg_entropy,
             )
 
             # Real-time console output

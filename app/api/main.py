@@ -42,19 +42,27 @@ ENGINE_STATE = {
     "level": "Normal",
     "fired_rules": [],
     "events_in_window": 0,
+    "avg_entropy": 0.0,
     "last_updated": None,
     "monitored_folders": CFG.watch.folders,
     "simulation_mode": CFG.simulation_mode,
 }
 
 
-def update_engine_state(score: float, level: str, fired_rules: List[str], event_count: int):
+def update_engine_state(
+    score: float,
+    level: str,
+    fired_rules: List[str],
+    event_count: int,
+    avg_entropy: float = 0.0,
+):
     """Helper to sync detection engine evaluations with API state."""
     from datetime import datetime, timezone
     ENGINE_STATE["score"] = score
     ENGINE_STATE["level"] = level
     ENGINE_STATE["fired_rules"] = fired_rules
     ENGINE_STATE["events_in_window"] = event_count
+    ENGINE_STATE["avg_entropy"] = avg_entropy
     ENGINE_STATE["last_updated"] = datetime.now(timezone.utc).isoformat()
 
 
@@ -84,6 +92,7 @@ def status() -> Dict[str, Any]:
         "threat_level": ENGINE_STATE["level"],
         "fired_rules": ENGINE_STATE["fired_rules"],
         "events_in_window": ENGINE_STATE["events_in_window"],
+        "avg_entropy": ENGINE_STATE["avg_entropy"],
         "last_updated": ENGINE_STATE["last_updated"],
         "monitored_folders": CFG.watch.folders,
         "simulation_mode": CFG.simulation_mode,
@@ -92,6 +101,12 @@ def status() -> Dict[str, Any]:
             "memory_percent": mem.percent,
         },
     }
+
+
+@app.get("/scores", summary="List recent threat score evaluations")
+def scores(limit: int = Query(50, ge=1, le=200)) -> List[Dict[str, Any]]:
+    """Retrieve historical sliding-window threat score evaluations."""
+    return STORE.recent_scores(limit)
 
 
 @app.get("/alerts", summary="List security alerts")
@@ -143,29 +158,43 @@ def list_reports() -> List[Dict[str, Any]]:
     return REPORT_GEN.list_reports()
 
 
-@app.get("/reports/download/{filename}", summary="Download report file")
-def download_report(filename: str):
-    """Download a specific generated report file."""
-    # Sanitize filename
+def _resolve_report_file(filename: str) -> tuple[Path, str]:
+    """Resolve and validate a report file path along with its MIME media type."""
     safe_name = Path(filename).name
     report_file = Path(CFG.reports_dir) / safe_name
 
     if not report_file.exists() or not report_file.is_file():
         raise HTTPException(status_code=404, detail="Report file not found")
 
-    ext = report_file.suffix.lower()
     media_types = {
         ".json": "application/json",
         ".csv": "text/csv",
         ".html": "text/html",
         ".pdf": "application/pdf",
     }
-    media_type = media_types.get(ext, "application/octet-stream")
+    media_type = media_types.get(report_file.suffix.lower(), "application/octet-stream")
+    return report_file, media_type
 
+
+@app.get("/reports/view/{filename}", summary="View report file inline")
+def view_report(filename: str):
+    """Render or view a generated forensic report inline in the browser."""
+    report_file, media_type = _resolve_report_file(filename)
     return FileResponse(
         path=str(report_file.resolve()),
         media_type=media_type,
-        filename=safe_name,
+        content_disposition_type="inline",
+    )
+
+
+@app.get("/reports/download/{filename}", summary="Download report file")
+def download_report(filename: str):
+    """Download a specific generated report file."""
+    report_file, media_type = _resolve_report_file(filename)
+    return FileResponse(
+        path=str(report_file.resolve()),
+        media_type=media_type,
+        filename=report_file.name,
     )
 
 

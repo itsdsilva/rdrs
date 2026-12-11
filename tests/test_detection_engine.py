@@ -73,7 +73,16 @@ def test_detection_engine_extension_changes():
     signals = engine.signals()
     assert signals.renames == 1
     assert signals.extension_changes == 1
+    assert signals.avg_entropy == 7.9
     assert ".locked" in signals.details["detected_extensions"]
+
+
+def test_detection_engine_ignores_deleted_for_ext_changes():
+    cfg = AppConfig()
+    engine = DetectionEngine(window_seconds=60, config=cfg)
+    engine.add(FileEvent.create(event_type="deleted", path="/fake/path/old.locked"))
+    signals = engine.signals()
+    assert signals.extension_changes == 0
 
 
 def test_detection_engine_affected_files():

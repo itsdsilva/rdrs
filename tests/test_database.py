@@ -67,7 +67,22 @@ def test_store_lifecycle():
             assert inc["score"] == 90.0
             assert inc["affected_files"] == ["/test/file1.txt"]
 
-            # 5. Top modified files & Stats
+            # 5. Add score record
+            score_id = store.add_score(
+                score=85.0,
+                level="Critical",
+                fired_rules=["rapid_encryption", "high_entropy"],
+                files_per_minute=25,
+                renames=12,
+                extension_changes=12,
+                avg_entropy=7.9,
+            )
+            assert score_id is not None
+            scores = store.recent_scores(limit=5)
+            assert len(scores) == 1
+            assert scores[0]["score"] == 85.0
+
+            # 6. Top modified files & Stats
             top_files = store.top_modified_files(limit=5)
             assert len(top_files) == 1
             assert top_files[0]["count"] == 2

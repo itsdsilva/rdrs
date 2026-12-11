@@ -2,7 +2,7 @@
 
 [![Python Version](https://img.shields.io/badge/python-3.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-Defensive%20Security%20--%20Educational%20Use-green.svg)](#rules--responsible-use)
-[![Tests](https://img.shields.io/badge/tests-37%20passed%20%7C%2089%25%20coverage-brightgreen.svg)](#automated-testing)
+[![Tests](https://img.shields.io/badge/tests-40%20passed%20%7C%2090%25%20coverage-brightgreen.svg)](#automated-testing)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](#docker-deployment)
 
 > **Classification:** Defensive Cybersecurity System &bull; Educational & Research Use Only.  
@@ -79,12 +79,13 @@ rdrs/
     detectors/        # Watchdog file monitor, psutil process monitor, sliding engine, weighted scoring
     reports/          # Multi-format report generator (JSON, CSV, Jinja2 HTML, ReportLab PDF)
     main.py           # Core appliance entry point and service orchestrator
-  tests/              # 37 unit & end-to-end integration tests (pytest)
+  tests/              # 40 unit & end-to-end integration tests (pytest)
   data/
     sandbox/          # Dedicated safe throwaway test folder
     quarantine/       # Preserved evidence vault
   logs/               # 5 rotating log sinks (system, events, alerts, errors, audit)
   reports/            # Generated forensic reports
+  screenshots/        # Live detection demonstration screenshots
   simulator.py        # Safe attack simulation script (Section 15 of Build Guide)
   config.yaml         # System configuration & tunable detection thresholds
   Dockerfile          # Multi-platform container specification
@@ -172,7 +173,8 @@ Demonstrates that normal, low-entropy office document editing maintains a **Norm
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/health` | Health check, service status, and operational mode. |
-| `GET` | `/status` | Real-time threat score, active level, sliding window counts, and system metrics. |
+| `GET` | `/status` | Real-time threat score, active level, avg entropy, sliding window counts, and system metrics. |
+| `GET` | `/scores` | Query historical sliding-window threat score evaluations. |
 | `GET` | `/alerts` | Query recent security alerts with optional `limit` and `level` filter. |
 | `GET` | `/events` | Query recent file system events with optional `limit` and `event_type` filter. |
 | `GET` | `/incidents` | Query full forensic incident records. |
@@ -180,6 +182,7 @@ Demonstrates that normal, low-entropy office document editing maintains a **Norm
 | `GET` | `/processes` | Inspect active running processes via `psutil`. |
 | `GET` | `/stats` | Aggregated metrics and top modified files for dashboard telemetry. |
 | `GET` | `/reports` | List generated forensic report files. |
+| `GET` | `/reports/view/{fn}` | Render or view a generated forensic report inline in the browser. |
 | `GET` | `/reports/download/{fn}` | Download report file (`.json`, `.csv`, `.html`, `.pdf`). |
 | `POST` | `/scan` | Trigger an on-demand entropy scan across target folder. |
 | `POST` | `/settings` | Dynamically update thresholds, weights, and simulation mode. |
@@ -205,9 +208,30 @@ Every Critical incident triggers automated generation of:
 
 ---
 
-## 8. Automated Testing
+## 8. Demonstration Screenshots
 
-The project includes unit and integration tests with **89% code coverage**.
+Live detection run executing `python simulator.py --attack --count 50` against `python -m app.main --api --port 8000`:
+
+### Live SOC Dashboard (CRITICAL 100.0 / 100)
+![SOC Dashboard Critical](screenshots/dashboard_critical.png)
+
+### Console CRITICAL Escalation & Audit Trail
+![Console Critical Escalation](screenshots/console_critical.png)
+
+### Preserved Quarantine Evidence, Reports & Rotating Logs
+![Quarantine Evidence and Reports](screenshots/quarantine_evidence.png)
+
+### Generated Forensic Incident Report (HTML)
+![Incident Forensic Report](screenshots/incident_report_html.png)
+
+### FastAPI REST API Documentation (`/docs`)
+![Swagger API Docs](screenshots/api_docs.png)
+
+---
+
+## 9. Automated Testing
+
+The project includes 40 unit and integration tests with **90% code coverage**.
 
 ```bash
 # Run all tests
@@ -219,7 +243,7 @@ pytest --cov=app --cov-report=term-missing
 
 ---
 
-## 9. Docker Deployment
+## 10. Docker Deployment
 
 Deploy the full appliance with a single command:
 
@@ -236,7 +260,7 @@ docker compose down
 
 ---
 
-## 10. Rules & Responsible Use
+## 11. Rules & Responsible Use
 
 - **Defensive Use Only:** This application is strictly an educational defensive monitoring tool.
 - **No Malware:** Real ransomware, malicious payloads, or exploit code must never be introduced or executed.

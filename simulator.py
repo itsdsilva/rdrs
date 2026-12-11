@@ -50,6 +50,7 @@ def run_attack_simulation(sandbox: pathlib.Path, count: int = 50) -> None:
     """
     sandbox.mkdir(parents=True, exist_ok=True)
     clean_sandbox(sandbox)
+    time.sleep(0.5)
 
     print(f"[*] Phase 1: Generating {count} throwaway baseline files in sandbox...")
     files = []
@@ -57,6 +58,7 @@ def run_attack_simulation(sandbox: pathlib.Path, count: int = 50) -> None:
         f = sandbox / f"user_document_{i}.txt"
         f.write_text("Confidential financial statement and business record.\n" * 5)
         files.append(f)
+        time.sleep(0.01)
     print(f"[*] Phase 1 complete: {len(files)} baseline files generated.")
 
     print("\n[*] Pausing 2 seconds for monitor calibration...")
@@ -71,9 +73,14 @@ def run_attack_simulation(sandbox: pathlib.Path, count: int = 50) -> None:
         if f.exists():
             # 1. High entropy payload simulation (20 KB random bytes)
             f.write_bytes(os.urandom(20000))
-            # 2. Extension mutation
+            # 2. Extension mutation (retry briefly if Windows watcher holds a read handle)
             locked_f = f.with_suffix(".locked")
-            f.rename(locked_f)
+            for attempt in range(5):
+                try:
+                    f.rename(locked_f)
+                    break
+                except PermissionError:
+                    time.sleep(0.05)
             time.sleep(0.02)  # High speed encryption burst
 
     elapsed = time.time() - start_time
